@@ -20,7 +20,7 @@ const Navbar = () => {
       });
     }
   }, [user, axiosSecure]);
-  // console.log(userData);
+  console.log("userData:", userData);
 
   return (
     <nav className="navbar h-20 bg-base-100 shadow-sm sticky top-0 z-50">
@@ -134,23 +134,29 @@ const Navbar = () => {
         {/* nav end */}
         <div className="flex w-15 items-center justify-end gap-2">
           {user ? (
-            <>
-              <Link to={"/dashboard"}>
-                <div tabIndex={0} role="button" className="m-1">
-                  {user?.photoURL ? (
-                    <img
-                      src={user.photoURL}
-                      alt="profile"
-                      className="w-10 h-10 rounded-full object-cover cursor-pointer"
-                    />
-                  ) : (
-                    <HiOutlineUserCircle className="text-3xl text-gray-700 cursor-pointer" />
-                  )}
-                </div>
-              </Link>
-            </>
+            <Link to="/dashboard">
+              <div className="m-1">
+                {user?.photoURL ? (
+                  <img
+                    src={user.photoURL}
+                    alt="profile"
+                    className="w-10 h-10 rounded-full object-cover"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                      e.currentTarget.nextElementSibling.style.display =
+                        "block";
+                    }}
+                  />
+                ) : null}
+
+                <HiOutlineUserCircle
+                  className="w-10 h-10 text-gray-700 cursor-pointer"
+                  style={{ display: user?.photoURL ? "none" : "block" }}
+                />
+              </div>
+            </Link>
           ) : (
-            <Link to={"/login"} className="btn btn-slide ">
+            <Link to="/login" className="btn btn-slide">
               Login
             </Link>
           )}

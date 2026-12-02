@@ -27,11 +27,11 @@ const SearchPage = () => {
   }, []);
 
   const filteredDistricts = division
-    ? allDistricts.filter((d) => d.division_id === division)
+    ? allDistricts.filter((d) => String(d.division_id) === String(division))
     : [];
 
   const filteredUpazilas = district
-    ? allUpazilas.filter((u) => u.district_id === district)
+    ? allUpazilas.filter((u) => String(u.district_id) === String(district))
     : [];
 
   const handleDivisionChange = (e) => {
@@ -53,10 +53,18 @@ const SearchPage = () => {
     try {
       const params = {};
       if (bloodGroup) params.bloodGroup = bloodGroup;
-      if (district)
-        params.district = allDistricts.find((d) => d.id === district)?.name;
-      if (upazila)
-        params.upazila = allUpazilas.find((u) => u.id === upazila)?.name;
+      if (district) {
+        const districtName = allDistricts.find(
+          (d) => String(d.id) === String(district),
+        )?.name;
+        if (districtName) params.district = districtName;
+      }
+      if (upazila) {
+        const upazilaName = allUpazilas.find(
+          (u) => String(u.id) === String(upazila),
+        )?.name;
+        if (upazilaName) params.upazila = upazilaName;
+      }
 
       const res = await axios.get(
         `${import.meta.env.VITE_API_URL}/public/search`,
