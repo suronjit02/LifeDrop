@@ -12,8 +12,10 @@ const Navbar = () => {
   const axiosSecure = useAxiosSecure();
 
   const [userData, setUserData] = useState({});
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
+    setImgError(false);
     if (user?.email) {
       axiosSecure.get(`/users/role/${user.email}`).then((res) => {
         setUserData(res.data);
@@ -136,23 +138,16 @@ const Navbar = () => {
           {user ? (
             <Link to="/dashboard">
               <div className="m-1">
-                {user?.photoURL ? (
+                {user?.photoURL && !imgError ? (
                   <img
                     src={user.photoURL}
                     alt="profile"
                     className="w-10 h-10 rounded-full object-cover"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                      e.currentTarget.nextElementSibling.style.display =
-                        "block";
-                    }}
+                    onError={() => setImgError(true)}
                   />
-                ) : null}
-
-                <HiOutlineUserCircle
-                  className="w-10 h-10 text-gray-700 cursor-pointer"
-                  style={{ display: user?.photoURL ? "none" : "block" }}
-                />
+                ) : (
+                  <HiOutlineUserCircle className="w-10 h-10 text-gray-700 cursor-pointer" />
+                )}
               </div>
             </Link>
           ) : (
