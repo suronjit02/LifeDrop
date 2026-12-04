@@ -142,7 +142,7 @@ const Navbar = () => {
                   <img
                     src={user.photoURL}
                     alt="profile"
-                    className="w-10 h-10 rounded-full object-cover"
+                    className="w-10 h-10 rounded-full object-cover border-2 border-gray-500 cursor-pointer"
                     onError={() => setImgError(true)}
                   />
                 ) : (
