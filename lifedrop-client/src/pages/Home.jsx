@@ -10,8 +10,8 @@ const Home = () => {
   return (
     <div>
       <HeroSection></HeroSection>
-      <LiveStats></LiveStats>
       <MotoSection></MotoSection>
+      <LiveStats></LiveStats>
       <WhyDonateBlood></WhyDonateBlood>
       <RecentDonationStories></RecentDonationStories>
       <HowWorkSection></HowWorkSection>
