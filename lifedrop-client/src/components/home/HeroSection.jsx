@@ -223,8 +223,7 @@ const HeroSection = () => {
               delay: 0.55,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="absolute bottom-5 left-0 sm:-left-4 lg:-left-6
-                       bg-white rounded-2xl shadow-xl shadow-gray-900/10
+            className="absolute bottom-18 bg-white rounded-2xl shadow-xl shadow-gray-900/10
                        border border-gray-100 px-5 py-4 z-20
                        flex items-center gap-5"
           >
@@ -303,7 +302,7 @@ const HeroSection = () => {
       </div>
 
       {/* ── Scroll indicator ──────────────────────────────────────────── */}
-      {/* <motion.div
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 1.0 }}
@@ -320,7 +319,7 @@ const HeroSection = () => {
         >
           <FiChevronDown className="text-gray-400 text-base" />
         </motion.div>
-      </motion.div> */}
+      </motion.div>
     </section>
   );
 };
