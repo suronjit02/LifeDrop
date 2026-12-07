@@ -121,7 +121,7 @@ const HeroSection = () => {
           >
             LifeDrop connects blood donors with patients in need — across every
             district in Bangladesh, every hour of the day. Because{" "}
-            <span className="text-secondary font-medium">
+            <span className="text-primary font-medium">
               saving a life should never be complicated.
             </span>
           </motion.p>
