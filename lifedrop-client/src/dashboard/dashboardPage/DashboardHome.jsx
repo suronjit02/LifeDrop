@@ -3,7 +3,7 @@ import useAxiosSecure from "../../hooks/useAxiosSecure";
 import Loader from "../../components/Loader";
 import { Link } from "react-router";
 import { AuthContext } from "../../provider/AuthProvider";
-import { FaUsers } from "react-icons/fa";
+import { FaUser, FaUsers } from "react-icons/fa";
 import { VscGitPullRequestGoToChanges } from "react-icons/vsc";
 import { RiRefund2Fill } from "react-icons/ri";
 import { motion } from "framer-motion";
@@ -23,6 +23,7 @@ import {
 } from "react-icons/fi";
 import { BiSolidDonateBlood } from "react-icons/bi";
 import { FaLocationDot } from "react-icons/fa6";
+import { HiOutlineUserCircle } from "react-icons/hi";
 
 /* ─────────────────────────── helpers ─────────────────────────── */
 
@@ -117,6 +118,10 @@ const DashboardHome = () => {
   const [totalUsers, setTotalUsers] = useState(0);
   const [totalRequests, setTotalRequests] = useState(0);
   const [userData, setUserData] = useState({});
+  const [imgError, setImgError] = useState(false);
+
+  /* reset imgError when user changes */
+  const handleImgError = () => setImgError(true);
 
   useEffect(() => {
     axiosSecure.get("/users").then((res) => setTotalUsers(res.data.length));
@@ -200,15 +205,16 @@ const DashboardHome = () => {
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           {/* Avatar + Name */}
           <div className="flex items-center gap-4">
-            {userData?.mainPhotoUrl || user?.photoURL ? (
+            {(userData?.mainPhotoUrl || user?.photoURL) && !imgError ? (
               <img
                 src={userData?.mainPhotoUrl || user?.photoURL}
                 alt="avatar"
                 className="w-16 h-16 rounded-2xl object-cover border-3 border-white/40 shrink-0"
+                onError={handleImgError}
               />
             ) : (
               <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
-                <BiSolidDonateBlood className="text-white text-3xl" />
+                <FaUser className="text-white text-4xl" />
               </div>
             )}
             <div>
