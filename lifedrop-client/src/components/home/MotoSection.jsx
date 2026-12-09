@@ -53,8 +53,8 @@ const MotoSection = () => {
             Our Mission
           </p>
           <blockquote className="young-serif-regular text-3xl md:text-4xl lg:text-5xl leading-snug text-gray-800 mb-6">
-            "Every <span className="text-primary">drop</span> matters. Every{" "}
-            <span className="text-primary">life</span> counts."
+            Every <span className="text-primary">drop</span> matters. Every{" "}
+            <span className="text-primary">life</span> counts.
           </blockquote>
           <p className="text-gray-500 text-base leading-relaxed max-w-lg mb-8">
             LifeDrop connects blood donors with patients in need — across every
