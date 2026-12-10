@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { CiLogout } from "react-icons/ci";
 import { FaUserCircle } from "react-icons/fa";
 import { FaCodePullRequest, FaUsers } from "react-icons/fa6";
@@ -13,6 +13,12 @@ import { FiGlobe } from "react-icons/fi";
 
 const Aside = ({ isOpen, setOpen }) => {
   const { user, logOut, role } = useContext(AuthContext);
+  const [imgError, setImgError] = useState(false);
+
+  // reset imgError state when user changes
+  const handleImgError = () => {
+    setImgError(true);
+  };
 
   /* active  → white bg + primary red text
      inactive → white/20 bg on hover + white text */
@@ -120,11 +126,12 @@ const Aside = ({ isOpen, setOpen }) => {
         {/* User section */}
         <div className="px-4 py-4 border-t border-white/20">
           <div className="flex items-center gap-3 mb-3 px-1">
-            {user?.photoURL ? (
+            {user?.photoURL && !imgError ? (
               <img
                 src={user.photoURL}
                 alt="profile"
                 className="w-9 h-9 rounded-full object-cover border-2 border-white/40 shrink-0"
+                onError={handleImgError}
               />
             ) : (
               <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center shrink-0">
