@@ -77,7 +77,7 @@ const HeroSection = () => {
                              bg-primary/8 border border-primary/15 text-primary
                              text-xs font-semibold tracking-wide select-none"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
               Bangladesh's Blood Donation Network
             </span>
           </motion.div>
