@@ -115,7 +115,7 @@ const LiveStats = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-24 px-4 bg-white">
+    <section ref={sectionRef} className="mt-20 px-4 bg-white">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-14">
@@ -150,7 +150,7 @@ const LiveStats = () => {
 
         {/* Stats Grid */}
         <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 border border-gray-100 rounded-3xl overflow-hidden shadow-sm mb-14"
+          className="grid grid-cols-2 md:grid-cols-4 border-2 border-primary/30 rounded-3xl overflow-hidden shadow-sm"
           initial={{ opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -159,42 +159,6 @@ const LiveStats = () => {
           {STATS.map((s, i) => (
             <StatCard key={s.id} {...s} animate={animate} index={i} />
           ))}
-        </motion.div>
-
-        {/* Blood Availability */}
-        <motion.div
-          className="bg-gray-50 rounded-3xl p-8 border border-gray-100"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <p className="text-center text-xs font-semibold uppercase tracking-widest text-gray-400 mb-5">
-            Blood Group Availability
-          </p>
-          <div className="flex flex-wrap justify-center gap-2 mb-5">
-            {BLOOD_GROUPS.map(({ group, status }) => (
-              <div
-                key={group}
-                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full border text-sm font-semibold ${STATUS_STYLE[status].pill}`}
-              >
-                <span
-                  className={`w-2 h-2 rounded-full ${STATUS_STYLE[status].dot}`}
-                />
-                {group}
-              </div>
-            ))}
-          </div>
-          <div className="flex items-center justify-center gap-6 text-xs text-gray-400">
-            {Object.entries(STATUS_STYLE).map(([key, val]) => (
-              <span key={key} className="flex items-center gap-1.5 capitalize">
-                <span
-                  className={`w-2 h-2 rounded-full ${val.dot} inline-block`}
-                />
-                {key}
-              </span>
-            ))}
-          </div>
         </motion.div>
       </div>
     </section>
